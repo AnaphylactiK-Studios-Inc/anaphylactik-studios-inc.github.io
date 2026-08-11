@@ -48,7 +48,6 @@
         font-weight: normal;
         font-family: 'AeroMatics', sans-serif;
         font-size: 1rem;
-        margin-bottom: 0.5rem;
         a {
             width: 100%;
             display: inline-flex;
@@ -69,9 +68,38 @@
 .copyright {
     border-top: 1px dashed var(--yellow-50);
     margin-top: 2rem;
-    
+
     p {
         font-size: 1rem;
         color: var(--yellow-50);
+    }
+}
+
+@media (max-width: 800px) {
+    .footer {
+        padding: 2rem clamp(2rem, 6vw, 4rem);
+    }
+
+    .footerWrapper {
+        flex-direction: column;
+        gap: 1.75rem;
+    }
+
+    .footerLeft {
+        // flex: 1 would stretch it to fill leftover height once stacked.
+        flex: none;
+
+        img {
+            width: 3.5rem;
+        }
+    }
+
+    .footerRight {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .copyright {
+        margin-top: 1.25rem;
     }
 }

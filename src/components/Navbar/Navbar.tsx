@@ -21,8 +21,21 @@ const Marker: FC = () => (
     </svg>
 );
 
+const MenuIcon: FC = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path>
+    </svg>
+);
+
+const CloseIcon: FC = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M18.3 5.71L12 12.01l-6.3-6.3l-1.41 1.41l6.3 6.3l-6.3 6.29l1.41 1.41l6.3-6.29l6.3 6.29l1.41-1.41l-6.3-6.29l6.3-6.3z"></path>
+    </svg>
+);
+
 const Navbar: FC = () => {
     const [activeId, setActiveId] = useState<string>(SECTIONS[0].id);
+    const [menuOpen, setMenuOpen] = useState(false);
 
     useEffect(() => {
         const sections = SECTIONS
@@ -46,26 +59,41 @@ const Navbar: FC = () => {
         return () => observer.disconnect();
     }, []);
 
+    // Lock page scroll while the mobile overlay menu is open.
+    useEffect(() => {
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [menuOpen]);
+
+    const navList = (
+        <ul className={styles.navLinks}>
+            {SECTIONS.map(({ id, label }) => {
+                const isActive = activeId === id;
+                return (
+                    <li key={id}>
+                        <a
+                            href={`#${id}`}
+                            className={isActive ? styles.active : undefined}
+                            aria-current={isActive ? 'true' : undefined}
+                            onClick={() => setMenuOpen(false)}
+                        >
+                            {isActive && <Marker />}
+                            {label}
+                        </a>
+                    </li>
+                );
+            })}
+        </ul>
+    );
+
     return (
         <nav className={styles.nav} data-section={activeId}>
             <img className={styles.logo} src={logo} alt="AnaphylactiK Logo" />
-            <ul className={styles.navLinks}>
-                {SECTIONS.map(({ id, label }) => {
-                    const isActive = activeId === id;
-                    return (
-                        <li key={id}>
-                            <a
-                                href={`#${id}`}
-                                className={isActive ? styles.active : undefined}
-                                aria-current={isActive ? 'true' : undefined}
-                            >
-                                {isActive && <Marker />}
-                                {label}
-                            </a>
-                        </li>
-                    );
-                })}
-            </ul>
+
+            <div className={styles.navLinksDesktop}>{navList}</div>
+
             <div className={styles.playButton}>
                 <a href="https://itch.io/" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
@@ -73,6 +101,24 @@ const Navbar: FC = () => {
                     </svg>
                     Play PDK2003
                 </a>
+            </div>
+
+            <button
+                type="button"
+                className={styles.menuToggle}
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-nav-menu"
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            >
+                {menuOpen ? <CloseIcon /> : <MenuIcon />}
+            </button>
+
+            <div
+                id="mobile-nav-menu"
+                className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}
+            >
+                {navList}
             </div>
         </nav>
     );

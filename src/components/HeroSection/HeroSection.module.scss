@@ -32,6 +32,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 0 1.5rem;
     pointer-events: none;
     z-index: 2;
 
@@ -43,6 +44,7 @@
 }
 
 .logo {
-    width: 900px;
+    // Scales down on narrow viewports instead of overflowing at a fixed 900px.
+    width: min(900px, 90vw);
     height: auto;
 }

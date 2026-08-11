@@ -12,24 +12,47 @@ const screenshots = Object.entries(
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
   .map(([, src]) => src);
 
-  
+// Trailer is slide 0; slideIndex - 1 maps to the screenshots array.
+const slideCount = screenshots.length + 1;
+
 const GamesSection: FC = () => {
-  const [index, setIndex] = useState(0);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const isTrailerSlide = slideIndex === 0;
+
   const [isOpen, setIsOpen] = useState(false);
   const [entered, setEntered] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const count = screenshots.length;
 
-  const next = useCallback(
-    () => setIndex((i) => (i + 1) % count),
+  const nextSlide = useCallback(
+    () => setSlideIndex((i) => (i + 1) % slideCount),
+    []
+  );
+  const prevSlide = useCallback(
+    () => setSlideIndex((i) => (i - 1 + slideCount) % slideCount),
+    []
+  );
+
+  const lightboxNext = useCallback(
+    () => setLightboxIndex((i) => (i + 1) % count),
     [count]
   );
-  const prev = useCallback(
-    () => setIndex((i) => (i - 1 + count) % count),
+  const lightboxPrev = useCallback(
+    () => setLightboxIndex((i) => (i - 1 + count) % count),
     [count]
   );
 
-  const openLightbox = useCallback(() => setIsOpen(true), []);
-  const closeLightbox = useCallback(() => setEntered(false), []);
+  const openLightbox = useCallback(() => {
+    if (isTrailerSlide) return;
+    setLightboxIndex(slideIndex - 1);
+    setIsOpen(true);
+  }, [isTrailerSlide, slideIndex]);
+  const closeLightbox = useCallback(() => {
+    setEntered(false);
+    // Fallback in case onTransitionEnd below doesn't fire (e.g. some
+    // browsers skip it for near-zero-duration reduced-motion transitions).
+    window.setTimeout(() => setIsOpen(false), 300);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -42,8 +65,8 @@ const GamesSection: FC = () => {
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowRight') next();
-      else if (e.key === 'ArrowLeft') prev();
+      else if (e.key === 'ArrowRight') lightboxNext();
+      else if (e.key === 'ArrowLeft') lightboxPrev();
     };
 
     document.addEventListener('keydown', onKey);
@@ -52,9 +75,9 @@ const GamesSection: FC = () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [isOpen, next, prev, closeLightbox]);
+  }, [isOpen, lightboxNext, lightboxPrev, closeLightbox]);
 
-  const currentSrc = screenshots[index];
+  const lightboxSrc = screenshots[lightboxIndex];
 
   return (
     <section className={styles.GamesSection} id="games">
@@ -63,7 +86,7 @@ const GamesSection: FC = () => {
         <div className={styles.leftCol}>
          <h2>Peanut & Dreadnought Killer <span className="orange">2003</span></h2>
          <p>A third-person puzzle adventure where you control <span className="yellow">Peanut</span>, a nimble post-apocalyptic mouse, and her towering mech companion <span className="orange">Dreadnought Killer</span>. Work together to escape a ruined facility in an alternate timeline where Y2K did end the world.</p>
-          
+
           <ul className={styles.boxes}>
             <li>
               <h3>Status</h3>
@@ -101,46 +124,52 @@ const GamesSection: FC = () => {
 
 
         <div className={styles.rightCol}>
-          <div className={styles.trailer}>
-            <YouTubeFacade
-              id="dq-B-aCkp84"
-              title="Peanut & Dreadnought Killer 2003 Trailer"
-            />
-          </div>
-          {/* Image Gallery Carousel */}
           <div className={styles.gallery}>
             <div className={styles.viewport}>
+              <div
+                key="trailer-slide"
+                className={`${styles.slide} ${isTrailerSlide ? styles.slideActive : ''}`}
+                aria-hidden={!isTrailerSlide}
+              >
+                <YouTubeFacade
+                  id="dq-B-aCkp84"
+                  title="Peanut & Dreadnought Killer 2003 Trailer"
+                />
+              </div>
+
               {screenshots.map((src, i) => (
                 <img
                   key={src}
                   src={src}
                   alt={`PDK2003 screenshot ${i + 1}`}
-                  className={`${styles.slide} ${i === index ? styles.slideActive : ''}`}
-                  aria-hidden={i !== index}
+                  className={`${styles.slide} ${!isTrailerSlide && slideIndex - 1 === i ? styles.slideActive : ''}`}
+                  aria-hidden={isTrailerSlide || slideIndex - 1 !== i}
                 />
               ))}
 
               <div className={styles.topBar}>
-                <span className={styles.label}>Screenshots</span>
-                <button
-                  type="button"
-                  className={styles.expandBtn}
-                  onClick={openLightbox}
-                  aria-label="Expand screenshot"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-                    <path fill="currentColor" d="M9 20v3H2v-1H1v-7h3v5zM9 1v3H4v5H1V2h1V1zm14 14v7h-1v1h-7v-3h5v-5zm0-13v7h-3V4h-5V1h7v1z"></path>
-                  </svg>
-                </button>
+                <span className={styles.label}>{isTrailerSlide ? 'Trailer' : 'Screenshots'}</span>
+                {!isTrailerSlide && (
+                  <button
+                    type="button"
+                    className={styles.expandBtn}
+                    onClick={openLightbox}
+                    aria-label="Expand screenshot"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                      <path fill="currentColor" d="M9 20v3H2v-1H1v-7h3v5zM9 1v3H4v5H1V2h1V1zm14 14v7h-1v1h-7v-3h5v-5zm0-13v7h-3V4h-5V1h7v1z"></path>
+                    </svg>
+                  </button>
+                )}
               </div>
 
-              {count > 1 && (
+              {slideCount > 1 && (
                 <>
                   <button
                     type="button"
                     className={`${styles.navBtn} ${styles.prev}`}
-                    onClick={prev}
-                    aria-label="Previous screenshot"
+                    onClick={prevSlide}
+                    aria-label="Previous media"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                       <path fill="currentColor" d="M11 13h1v1h1v1h1v1h1v1h1v1h1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1H9v-1H8v-2h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1z"></path>
@@ -149,18 +178,18 @@ const GamesSection: FC = () => {
                   <button
                     type="button"
                     className={`${styles.navBtn} ${styles.next}`}
-                    onClick={next}
-                    aria-label="Next screenshot"
+                    onClick={nextSlide}
+                    aria-label="Next media"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-                      <path fill="currentColor" d="M16 11v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v-1H7v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-2h-1v-1h-1V9h-1V8H9V7H8V6H7V5h1V4h1v1h1v1h1v1h1v1h1v1h1v1h1v1z"></path>
+                      <path fill="currentColor" d="M16 11v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v-1H7v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-2h-1v-1h-1V9h-1V8H9V7H8V6H7V5h1V4h1v1h1v1h1v1h1v1h1v1h1v1z"></path>
                     </svg>
                   </button>
                 </>
               )}
 
               <div className={styles.indexBox}>
-                {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+                {String(slideIndex + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')}
               </div>
             </div>
           </div>
@@ -194,20 +223,20 @@ const GamesSection: FC = () => {
               <button
                 type="button"
                 className={`${styles.navBtn} ${styles.prev}`}
-                onClick={prev}
+                onClick={lightboxPrev}
                 aria-label="Previous screenshot"
               >
                 ‹
               </button>
             )}
 
-            <img src={currentSrc} alt={`PDK2003 screenshot ${index + 1}`} />
+            <img src={lightboxSrc} alt={`PDK2003 screenshot ${lightboxIndex + 1}`} />
 
             {count > 1 && (
               <button
                 type="button"
                 className={`${styles.navBtn} ${styles.next}`}
-                onClick={next}
+                onClick={lightboxNext}
                 aria-label="Next screenshot"
               >
                 ›
@@ -216,7 +245,7 @@ const GamesSection: FC = () => {
           </div>
 
           <div className={styles.counter}>
-            {index + 1} / {count}
+            {lightboxIndex + 1} / {count}
           </div>
         </div>
       )}

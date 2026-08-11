@@ -1,5 +1,7 @@
 .tag {
     display: inline-flex;
+    // Hugs its own content width even inside a stretching flex parent.
+    width: max-content;
     align-items: center;
     gap: 0.75rem;
     padding: 0.6rem 1rem;

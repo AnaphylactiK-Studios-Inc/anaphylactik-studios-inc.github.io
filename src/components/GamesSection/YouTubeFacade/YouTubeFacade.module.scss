@@ -11,22 +11,6 @@
     overflow: hidden;
 }
 
-.label {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    padding: 0.4rem 0.75rem;
-    border: 1px solid var(--yellow);
-    background-color: color-mix(in srgb, var(--black) 60%, transparent);
-    color: var(--yellow);
-    font-family: 'Silkscreen', monospace;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-}
-
 .playBtn {
     position: absolute;
     inset: 0;

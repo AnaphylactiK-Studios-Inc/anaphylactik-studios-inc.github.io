@@ -51,6 +51,25 @@ const CrewCard: FC<CrewCardProps> = ({ member, index }) => {
                         ))}
                     </ul>
                     <div className={styles.divider}></div>
+                    <ul className={styles.links}>
+                        {member.links.map((link) => {
+                            const social = getSocial(link);
+                            return (
+                                <li key={link}>
+                                    <a
+                                        href={link}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        aria-label={social.label}
+                                        title={social.label}
+                                        onClick={(e) => e.stopPropagation()}
+                                    >
+                                        {social.icon}
+                                    </a>
+                                </li>
+                            );
+                        })}
+                    </ul>
                     <span className={styles.flipHint} aria-hidden="true">
                         ↻ Flip
                     </span>

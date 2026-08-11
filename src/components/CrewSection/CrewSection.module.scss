@@ -1,19 +1,20 @@
-// Number of cards per row and the gap between them. flex-basis is derived from
-// these so a partial last row stays centered instead of left-aligned.
-$columns: 4;
+// Cards flow into as many columns as fit at $cardMin width.
+$cardMin: 260px;
 $gap: 2rem;
 
+.CrewSection {
+    border-bottom: 1px solid var(--yellow-25);
+}
+
 .crewMembers {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($cardMin, 1fr));
     gap: $gap;
 
-    // The card is the 3D stage. Front/back faces are stacked and rotated, so the
-    // card needs an explicit height (absolutely-positioned faces add no height).
+    // The 3D stage's faces are absolutely positioned, so the card needs an
+    // explicit height; aspect-ratio keeps it tied to the card's own width.
     .crewCard {
-        flex: 0 0 calc((100% - #{$columns - 1} * #{$gap}) / #{$columns});
-        height: 480px;
+        aspect-ratio: 2 / 3;
         perspective: 1200px;
         cursor: pointer;
         background: none;
@@ -83,6 +84,8 @@ $gap: 2rem;
         inset: 0;
         display: flex;
         flex-direction: column;
+        // Centers leftover space top/bottom instead of it all landing below.
+        justify-content: center;
         gap: 0.5rem;
         padding: 1rem;
         background-color: var(--dark-green);

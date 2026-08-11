@@ -12,21 +12,31 @@
   --black: #000000;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
 }
 
-/*
- * Respect users who prefer reduced motion: collapse animations/transitions and
- * disable smooth scrolling. Durations are near-zero (not 0) so transitionend
- * events still fire — the lightbox relies on one to unmount on close.
- */
+// Clips any stray horizontal overflow so it can't throw off fixed-position
+// UI elsewhere (e.g. the nav's mobile menu overlay).
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  // Near-zero, not 0 — the lightbox needs a transitionend event to unmount.
   *,
   *::before,
   *::after {
@@ -42,9 +52,12 @@ html {
  * =============================================================================
  */
 body {
+  // Resets the browser's default 8px margin, which otherwise insets the
+  // sticky navbar from the real viewport edges.
+  margin: 0;
   font-family: 'AeroMatics', sans-serif;
   min-height: 100vh;
-  
+
   background-image:
     url('../assets/images/bg-texture.png'),
     linear-gradient(
@@ -62,11 +75,25 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Days', sans-serif; 
+  font-family: 'Days', sans-serif;
+  // Lets long unbroken words wrap (hyphenated) instead of overflowing.
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+p {
+  color: var(--cream);
+  overflow-wrap: break-word;
+}
+
+img, svg, video, iframe {
+  max-width: 100%;
 }
 
 section {
-  padding: 6rem 12rem;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding: 6rem clamp(2.5rem, 6vw, 12rem);
 }
 
 /*
