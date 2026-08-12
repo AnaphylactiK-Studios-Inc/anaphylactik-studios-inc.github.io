@@ -1,15 +1,33 @@
-// Cards flow into as many columns as fit at $cardMin width.
+// Cards flow into as many columns as fit, capped at $cardMax.
 $cardMin: 260px;
+$cardMax: 300px;
 $gap: 2rem;
 
 .CrewSection {
     border-bottom: 1px solid var(--yellow-25);
 }
 
+.groupLabel {
+    margin: 0;
+    color: var(--orange);
+    font-family: 'Silkscreen', monospace;
+    font-size: 1rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+
+    &:not(:first-of-type) {
+        margin-top: 3rem;
+    }
+}
+
 .crewMembers {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax($cardMin, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax($cardMin, $cardMax));
+    justify-content: center;
     gap: $gap;
+    margin-top: 1.5rem;
 
     // The 3D stage's faces are absolutely positioned, so the card needs an
     // explicit height; aspect-ratio keeps it tied to the card's own width.

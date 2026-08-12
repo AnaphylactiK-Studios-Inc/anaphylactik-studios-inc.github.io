@@ -10,7 +10,7 @@ const Footer: FC = () => {
                 <div className={styles.footerLeft}>
                     <img src={logo} alt="AnaphylactiK Studios Logo" />
                     <h2>AnaphylactiK Studios</h2>
-                    <p>Video game studio. Based in Toronto.</p>
+                    <p>Video game studio based in Toronto. Building nostalgia for tomorrow.</p>
                 </div>
                 <div className={styles.footerRight}>
                     <div>

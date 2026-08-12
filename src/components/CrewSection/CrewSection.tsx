@@ -121,14 +121,24 @@ const CrewCard: FC<CrewCardProps> = ({ member, index }) => {
 };
 
 const CrewSection: FC = () => {
+    const leads = CrewMembers.filter((member) => member.isLead);
+    const rest = CrewMembers.filter((member) => !member.isLead);
+
     return (
         <section className={styles.CrewSection} id="crew">
             <SectionTag number={3} label="Crew Manifest" variant="yellow" />
-            <p>Introduction text for the crew section.</p>
 
+            <h3 className={styles.groupLabel}>Team Leads</h3>
             <div className={styles.crewMembers}>
-                {CrewMembers.map((member, index) => (
+                {leads.map((member, index) => (
                     <CrewCard member={member} index={index} key={member.name} />
+                ))}
+            </div>
+
+            <h3 className={styles.groupLabel}>Crew</h3>
+            <div className={styles.crewMembers}>
+                {rest.map((member, index) => (
+                    <CrewCard member={member} index={leads.length + index} key={member.name} />
                 ))}
             </div>
         </section>

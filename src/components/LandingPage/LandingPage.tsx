@@ -11,10 +11,10 @@ import MissionSection from '../MissionSection/MissionSection';
 
 const marqueeItems = [
   'Available Now - PDK2003',
-  'WE LOVE CHEESE!',
-  'HAVE A GOOD DAY :)',
+  'At CNE Innovation Garage 2026!',
   'Now with more cheese.',
-  'CURRENTLY WORKING ON: RACCOON VACUUM GAME',
+  'Currently working on: A new PDK game...',
+  'Have a good day!',
 ];
 
 const LandingPage: FC = () => (
