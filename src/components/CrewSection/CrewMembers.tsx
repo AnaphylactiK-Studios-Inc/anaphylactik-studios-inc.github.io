@@ -1,4 +1,15 @@
-import maddieIcon from '../../assets/images/crew/maddie-icon.png';
+const crewImages = import.meta.glob('../../assets/images/crew/*.{png,jpg,jpeg,webp}', {
+    eager: true,
+    import: 'default',
+}) as Record<string, string>;
+
+function crewImage(filename: string): string {
+    const entry = Object.entries(crewImages).find(([path]) => path.endsWith(`/${filename}`));
+    if (!entry) {
+        throw new Error(`Crew image not found: ${filename}`);
+    }
+    return entry[1];
+}
 
 export interface CrewMemberInterface {
     name: string;
@@ -22,7 +33,7 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Maddie",
         role: ["Programming Lead", "Developer"],
         bio: "Maddie’s passion for video games stretches back to infancy, where she learned to read from playing Pokémon games and reading game manuals for other Nintendo classics. But, it was games like LittleBigPlanet that sparked her ideas to build worlds and share them with others. She believes games are a uniquely powerful medium for bringing people together through storytelling, creativity, and fantastical experiences woven into everyday life. Her work is constantly influenced by Media Molecule, Bethesda, old-school Maplestory, and indie titles like Night in the Woods and Slay the Spire.",
-        imageUrl: maddieIcon,
+        imageUrl: crewImage('maddie-icon.png'),
         links: ["https://madelahn.com"],
         isLead: true
     },
@@ -30,7 +41,7 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Richard",
         role: ["Creative Director", "Sound Designer"],
         bio: "Having discovered his love of electronic music as a teen, Richard Hu has made a name for himself in the Chinese doujinshi music community online as a producer/DJ of 8 years. He believes that audio is an integral part of visual storytelling mediums, and draws upon his diverse musical experience in classical piano and contemporary electronic dance music genres in his practice. His favourite video game composers include Hiroyuki Sawano (Xenoblade Chronicles X), Christopher Larkin (Hollow Knight), and Chris Christodoulou (Risk of Rain 2).",
-        imageUrl: "https://example.com/richard.jpg",
+        imageUrl: crewImage('richie.jpg'),
         links: ["https://linktr.ee/frgdrgns"],
         isLead: true
     },
