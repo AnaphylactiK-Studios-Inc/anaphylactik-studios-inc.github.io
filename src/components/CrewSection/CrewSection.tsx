@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react';
+import { useRef, useState, type FC } from 'react';
 import styles from './CrewSection.module.scss';
 import { CrewMembers, type CrewMemberInterface } from './CrewMembers';
 import SectionTag from '../SectionTag/SectionTag';
@@ -16,6 +16,15 @@ const CrewCard: FC<CrewCardProps> = ({ member, index }) => {
     const [pinned, setPinned] = useState(false);
     const record = `#${String(index + 1).padStart(3, '0')}`;
 
+    // A click still fires after a drag-to-select gesture (mousedown -> drag ->
+    // mouseup on the same element), so a plain onClick would flip the card out
+    // from under someone selecting the bio text. Track whether the pointer
+    // moved or left a selection between mousedown and mouseup and suppress the
+    // flip in that case.
+    const dragStartRef = useRef<{ x: number; y: number } | null>(null);
+    const suppressClickRef = useRef(false);
+    const DRAG_THRESHOLD = 5;
+
     return (
         <article
             className={`${styles.crewCard} ${pinned ? styles.pinned : ''}`}
@@ -23,7 +32,24 @@ const CrewCard: FC<CrewCardProps> = ({ member, index }) => {
             tabIndex={0}
             aria-pressed={pinned}
             aria-label={`${member.name} — flip card`}
-            onClick={() => setPinned((p) => !p)}
+            onMouseDown={(e) => {
+                dragStartRef.current = { x: e.clientX, y: e.clientY };
+            }}
+            onMouseUp={(e) => {
+                const start = dragStartRef.current;
+                const moved = start
+                    ? Math.hypot(e.clientX - start.x, e.clientY - start.y) > DRAG_THRESHOLD
+                    : false;
+                const hasSelection = (window.getSelection()?.toString().length ?? 0) > 0;
+                suppressClickRef.current = moved || hasSelection;
+            }}
+            onClick={() => {
+                if (suppressClickRef.current) {
+                    suppressClickRef.current = false;
+                    return;
+                }
+                setPinned((p) => !p);
+            }}
             onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();

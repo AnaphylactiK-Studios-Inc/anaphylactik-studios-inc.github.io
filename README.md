@@ -1,7 +1,7 @@
 # AnaphylactiK Studios Website
 
 Wevsite for AnaphylactiK Studios, built with React, TypeScript, and Vite.
-The site is a single landing page deployed to GitHub Pages.
+The site is a single landing page deployed to Vercel.
 
 
 ## Tech Stack
@@ -30,7 +30,6 @@ npm run lint     # run ESLint
 
 ```
 .
-├── .github/workflows/main.yml   # GitHub Pages build and deploy pipeline
 ├── public/                      # static assets served as-is (favicons, manifest)
 ├── index.html                   # app entry HTML
 ├── src/
@@ -72,10 +71,16 @@ alongside a `.module.scss` file for its scoped styles.
 
 ## Deployment
 
-Deployment is handled by GitHub Pages via the workflow in
-[.github/workflows/main.yml](.github/workflows/main.yml). Every push to `main`
-triggers a build (`npm run build`) and publishes the resulting `dist/` folder.
+Deployment is handled by Vercel, connected directly to this GitHub repository.
+Every push to `main` triggers a production build and deploy (`npm run build`,
+publishing `dist/`); pushes to other branches/PRs get preview deployments.
+Build settings (framework preset: Vite, build command, output directory) are
+configured in the Vercel project dashboard.
 
-Note the `base` option in [vite.config.js](vite.config.js). It is currently set to
-`'/site/'` so assets resolve correctly under the project-pages URL. If the site
-moves to a custom domain, change `base` back to `'/'`.
+The production domain is `anaphylactik.ca`, configured as the project's primary
+domain in Vercel. `anaphylactik.com` is configured as an additional domain that
+redirects to `anaphylactik.ca`.
+
+Note the `base` option in [vite.config.js](vite.config.js) — it's set to `'/'`
+since the site is served from the domain root rather than a GitHub Pages
+project path.

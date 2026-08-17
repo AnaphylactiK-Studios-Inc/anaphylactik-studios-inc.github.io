@@ -23,7 +23,7 @@ const PALETTE: [number, number, number][] = [
     [88, 130, 90], // mid-green
 ];
 
-const DITHER_SPREAD = 40;
+const DITHER_SPREAD = 48;
 
 function nearestPaletteColor(r: number, g: number, b: number): [number, number, number] {
     let best = PALETTE[0]!;
@@ -41,7 +41,7 @@ function nearestPaletteColor(r: number, g: number, b: number): [number, number, 
 // Downscales the image into a `size`x`size` square (cover-cropped), then
 // snaps every pixel to the palette above with Bayer dithering. Returns a
 // data URL; caller upscales it with `image-rendering: pixelated`.
-export function ditherToDataUrl(img: HTMLImageElement, size = 96): string {
+export function ditherToDataUrl(img: HTMLImageElement, size = 200): string {
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;

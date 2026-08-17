@@ -24,15 +24,15 @@ export const CrewMembers: CrewMemberInterface[] = [
     {
         name: "Chloe",
         role: ["Team Lead", "Developer"],
-        bio: "Growing up immersed in Minecraft every weekend, Chloe knew from a young age that she wanted to create fun and meaningful experiences that encourage others to dream beyond what seems currently possible, just as games have done for her. With her interdisciplinary background, she is drawn to the convergence of art forms and technology within video games. Chloe is particularly inspired by the creative storytelling and player agency in Heavy Rain, and the imaginative nature of the Bioshock universe.",
-        imageUrl: "https://example.com/chloe.jpg",
+        bio: "Growing up immersed in Minecraft every weekend, Chloe knew from a young age that she wanted to create fun and meaningful experiences that encourage others to dream beyond what seems possible, just as games have done for her. With her inter-disciplinary background, she is drawn to the convergence of art forms and technology within video games. Chloe is particularly inspired by the creative storytelling and player agency in Heavy Rain, and the imaginative nature of the Bioshock universe.",
+        imageUrl: crewImage('chloe.png'),
         links: ["https://bigcheungus.itch.io"],
         isLead: true
     },
     {
         name: "Maddie",
         role: ["Programming Lead", "Developer"],
-        bio: "Maddie’s passion for video games stretches back to infancy, where she learned to read from playing Pokémon games and reading game manuals for other Nintendo classics. But, it was games like LittleBigPlanet that sparked her ideas to build worlds and share them with others. She believes games are a uniquely powerful medium for bringing people together through storytelling, creativity, and fantastical experiences woven into everyday life. Her work is constantly influenced by Media Molecule, Bethesda, old-school Maplestory, and indie titles like Night in the Woods and Slay the Spire.",
+        bio: "Maddie’s passion for video games stretches back to infancy, where she learned to read from playing Pokémon games and reading game manuals for other Nintendo classics. She believes games are a uniquely powerful medium for bringing people together through storytelling, creativity, and fantastical experiences woven into everyday life. Her work is constantly influenced by Media Molecule, Bethesda, old-school Maplestory, and indie titles like Fear and Hunger and Slay the Spire.",
         imageUrl: crewImage('maddie-icon.png'),
         links: ["https://madelahn.com"],
         isLead: true
@@ -40,7 +40,7 @@ export const CrewMembers: CrewMemberInterface[] = [
     {
         name: "Richard",
         role: ["Creative Director", "Sound Designer"],
-        bio: "Having discovered his love of electronic music as a teen, Richard Hu has made a name for himself in the Chinese doujinshi music community online as a producer/DJ of 8 years. He believes that audio is an integral part of visual storytelling mediums, and draws upon his diverse musical experience in classical piano and contemporary electronic dance music genres in his practice. His favourite video game composers include Hiroyuki Sawano (Xenoblade Chronicles X), Christopher Larkin (Hollow Knight), and Chris Christodoulou (Risk of Rain 2).",
+        bio: "Having discovered his love of electronic music as a teen, Richard Hu has made a name for himself in the Chinese doujinshi music community online as a producer/DJ of 8 years. He believes audio is an integral part of mixed-media storytelling and draws upon his classically trained background and experience in electronic music production in his practice. His favourite video game composers include Hiroyuki Sawano, Christopher Larkin, and Chris Christodoulou.",
         imageUrl: crewImage('richie.jpg'),
         links: ["https://linktr.ee/frgdrgns"],
         isLead: true
@@ -48,7 +48,7 @@ export const CrewMembers: CrewMemberInterface[] = [
     {
         name: "Raffaela",
         role: ["Art Lead", "3D Artist"],
-        bio: "Raffaela is a watercolour painter and 3D artist based in Toronto with a passion for depicting cute animals in her art. She has earned both a Bachelor of Fine Arts at York University and a diploma in 3D Animation at Centennial College. From a young age, she always enjoyed obsessing over anything with an engaging story, particularly novels and animated films, but it wouldn't be until high school that she discovered the valuable impact of video games as an interactive form of storytelling. She is now a gaming enthusiast with one of her all-time favourites being Fire Emblem Awakening. It is her belief that there is power in positivity and that video games just might be the perfect vehicle for inspiring others to be brave.",
+        bio: "Raffaela is a Toronto-based watercolour painter and 3D artist with a Bachelor of Fine Arts from York University and a diploma in 3D Animation from Centennial College. From a young age, she enjoyed obsessing over anything with an engaging story, especially books and animated films, but it wouldn't be until high school that she discovered the valuable impact of video games as an interactive form of storytelling. She is now a gaming enthusiast with one of her all-time favourites being Fire Emblem Awakening. It is her belief that there is power in positivity and that video games just might be the perfect vehicle for inspiring others to be brave.",
         imageUrl: "https://example.com/raff.jpg",
         links: ["https://linktr.ee/raff.paints"],
         isLead: true
