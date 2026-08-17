@@ -1,7 +1,7 @@
 # AnaphylactiK Studios Website
 
 Wevsite for AnaphylactiK Studios, built with React, TypeScript, and Vite.
-The site is a single landing page deployed to Vercel.
+The site is a single landing page deployed to GitHub Pages.
 
 
 ## Tech Stack
@@ -30,7 +30,8 @@ npm run lint     # run ESLint
 
 ```
 .
-├── public/                      # static assets served as-is (favicons, manifest)
+├── .github/workflows/main.yml   # GitHub Pages build and deploy pipeline
+├── public/                      # static assets served as-is (favicons, manifest, CNAME)
 ├── index.html                   # app entry HTML
 ├── src/
 │   ├── main.jsx                 # application entry point
@@ -71,16 +72,18 @@ alongside a `.module.scss` file for its scoped styles.
 
 ## Deployment
 
-Deployment is handled by Vercel, connected directly to this GitHub repository.
-Every push to `main` triggers a production build and deploy (`npm run build`,
-publishing `dist/`); pushes to other branches/PRs get preview deployments.
-Build settings (framework preset: Vite, build command, output directory) are
-configured in the Vercel project dashboard.
+Deployment is handled by GitHub Pages via the workflow in
+[.github/workflows/main.yml](.github/workflows/main.yml). Every push to `main`
+triggers a build (`npm run build`) and publishes the resulting `dist/` folder.
 
-The production domain is `anaphylactik.ca`, configured as the project's primary
-domain in Vercel. `anaphylactik.com` is configured as an additional domain that
-redirects to `anaphylactik.ca`.
+The site is served on the custom domain `anaphylactik.ca` via the
+[public/CNAME](public/CNAME) file, which GitHub Pages reads to know which
+domain to serve. DNS for `anaphylactik.ca` (hosted at OVHCloud) needs an
+`A`/`ALIAS` record at the apex pointing at GitHub Pages' IPs (and/or a `CNAME`
+on `www`) — see GitHub's docs on "Managing a custom domain for your GitHub
+Pages site." `anaphylactik.com` is a separate domain and needs its own
+redirect/forwarding set up at OVHCloud if it should also resolve to the site.
 
-Note the `base` option in [vite.config.js](vite.config.js) — it's set to `'/'`
-since the site is served from the domain root rather than a GitHub Pages
-project path.
+Note the `base` option in [vite.config.js](vite.config.js). It's set to `'/'`
+since the custom domain serves the site from the root rather than a project
+pages subpath (e.g. `/site/`).
