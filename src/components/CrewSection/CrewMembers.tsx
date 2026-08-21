@@ -49,28 +49,28 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Raffaela",
         role: ["Art Lead", "3D Artist"],
         bio: "Raffaela is a Toronto-based watercolour painter and 3D artist with a Bachelor of Fine Arts from York University and a diploma in 3D Animation from Centennial College. From a young age, she enjoyed obsessing over anything with an engaging story, especially books and animated films, but it wouldn't be until high school that she discovered the valuable impact of video games as an interactive form of storytelling. She is now a gaming enthusiast with one of her all-time favourites being Fire Emblem Awakening. It is her belief that there is power in positivity and that video games just might be the perfect vehicle for inspiring others to be brave.",
-        imageUrl: "https://example.com/raff.jpg",
+        imageUrl: crewImage('raff.jpg'),
         links: ["https://linktr.ee/raff.paints"],
         isLead: true
     },
     {
         name: "Jayden",
         role: ["Developer"],
-        bio: "Jayden’s first exposure to how immersive a game could be was when he played LocoRoco 2 when he was just a child. Ever since then, Jayden was inspired by many games throughout his childhood and teenage years. There were so many game worlds out there, created by so many developers, with so many aspects to consider throughout development. It was his wish to create his own unique game world. Fast forward to today, Jayden has made several games of his own, each with their own distinct charm. But he still dreams of creating the perfect game to present to the world. Some of Jayden’s favourite games include Demon Bluff, Cult of the Lamb, Chants of Senaar, A Dance of Fire and Ice, Just Shapes and Beats, and Death and Taxes. But Jacksmith from the age of Flash games will always hold a special place in his heart.",
-        imageUrl: "https://example.com/jayden.jpg",
+        bio: "Jayden has always wanted to develop the perfect game to present to the world. He has created several games using the Unity and Godot game engines. He also does a little art and music composition to make his games feel more immersive. His goal is to create a game that will bring joy to players and leave a lasting impact. Some of Jayden’s favourite games include Chants of Senaar, A Dance of Fire and Ice, and Death and Taxes. But Jacksmith from the age of Flash games will always hold a special place in his heart.",
+        imageUrl: crewImage('jayden.png'),
         links: ["https://akata-ryuuko.itch.io"]
     },
     {
         name: "Daniel",
         role: ["3D Artist"],
-        bio: "Specializing in character design, Daniel's interest stems from drawing characters from games he has had attachments towards. This was further developed into original designs after distancing himself from a game that he took great inspiration from. Though Daniel rarely plays video games, he often watches many Youtubers who do, particularly games that support multiplayer allowing these Youtubers to play with friends and fans. It was the feeling of community that drove Daniel to share his art and fuel a desire to create his own game. The games that influenced his creativity include Minecraft, Five Nights at Freddy’s, and a few Lego games (Star Wars, Batman, and Marvel).",
-        imageUrl: "https://example.com/daniel.jpg",
+        bio: "Specializing in character design, Daniel's interest stems from drawing characters from games he has had attachments towards which further developed into original designs. Though Daniel rarely plays video games, he often watches many Youtubers who do. It was the feeling of community that drove Daniel to share his art and fuel a desire to create his own game. The games that influenced his creativity include Minecraft, Five Nights at Freddy’s, and a few Lego games (Star Wars, Batman, and Marvel).",
+        imageUrl: crewImage('daniel.jpg'),
         links: ["https://linktr.ee/Dan1Jam"]
     },
     {
         name: "Avery",
         role: ["2D Artist"],
-        bio: "",
+        bio: "Bio coming soon!",
         imageUrl: "https://example.com/avery.jpg",
         links: []
     },
@@ -92,7 +92,7 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Ben",
         role: ["Sound Designer"],
         bio: "Ben Kemppainen is a double bassist currently studying at the University of Toronto, as well as an electric guitarist and bassist, composer, sound designer, and audio engineer. After an initial lack of interest in music as a youth, the soundtracks of video games and movies caught his attention, and a newfound fascination with music spiralled from there. Ben loves to spend his time letting curiosity lead him to learn new skills and knowledge, both inside and outside the world of music and sound. His musical inspirations range far and wide, but some favourite artists include Plini, David Maxim Micic, Sungazer, and Nobuo Uematsu.",
-        imageUrl: "https://example.com/ben.jpg",
+        imageUrl: crewImage('ben.jpg'),
         links: ["https://www.instagram.com/benjaminkemppainen"]
     },
     {
