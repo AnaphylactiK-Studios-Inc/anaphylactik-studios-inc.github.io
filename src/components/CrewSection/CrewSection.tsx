@@ -3,7 +3,6 @@ import styles from './CrewSection.module.scss';
 import { CrewMembers, type CrewMemberInterface } from './CrewMembers';
 import SectionTag from '../SectionTag/SectionTag';
 import { getSocial } from './SocialLink';
-import DitheredAvatar from './DitheredAvatar';
 
 interface CrewCardProps {
     member: CrewMemberInterface;
@@ -64,7 +63,7 @@ const CrewCard: FC<CrewCardProps> = ({ member, index }) => {
                         <span>Record</span>
                         <span className={styles.number}>{record}</span>
                     </div>
-                    <DitheredAvatar
+                    <img
                         className={styles.avatar}
                         src={member.imageUrl}
                         alt={member.name}

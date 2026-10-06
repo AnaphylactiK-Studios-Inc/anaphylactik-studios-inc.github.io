@@ -33,7 +33,7 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Maddie",
         role: ["Programming Lead", "Developer"],
         bio: "Maddie’s passion for video games stretches back to infancy, where she learned to read from playing Pokémon games and reading game manuals for other Nintendo classics. She believes games are a uniquely powerful medium for bringing people together through storytelling, creativity, and fantastical experiences woven into everyday life. Her work is constantly influenced by Media Molecule, Bethesda, old-school Maplestory, and indie titles like Fear and Hunger and Slay the Spire.",
-        imageUrl: crewImage('maddie-icon.png'),
+        imageUrl: crewImage('maddie.png'),
         links: ["https://madelahn.com"],
         isLead: true
     },
@@ -41,7 +41,7 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Richard",
         role: ["Creative Director", "Sound Designer"],
         bio: "Having discovered his love of electronic music as a teen, Richard Hu has made a name for himself in the Chinese doujinshi music community online as a producer/DJ of 8 years. He believes audio is an integral part of mixed-media storytelling and draws upon his classically trained background and experience in electronic music production in his practice. His favourite video game composers include Hiroyuki Sawano, Christopher Larkin, and Chris Christodoulou.",
-        imageUrl: crewImage('richie.jpg'),
+        imageUrl: crewImage('richie.png'),
         links: ["https://linktr.ee/frgdrgns"],
         isLead: true
     },
@@ -49,7 +49,7 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Raffaela",
         role: ["Art Lead", "3D Artist"],
         bio: "Raffaela is a Toronto-based watercolour painter and 3D artist with a Bachelor of Fine Arts from York University and a diploma in 3D Animation from Centennial College. From a young age, she enjoyed obsessing over anything with an engaging story, especially books and animated films, but it wouldn't be until high school that she discovered the valuable impact of video games as an interactive form of storytelling. She is now a gaming enthusiast with one of her all-time favourites being Fire Emblem Awakening. It is her belief that there is power in positivity and that video games just might be the perfect vehicle for inspiring others to be brave.",
-        imageUrl: crewImage('raff.jpg'),
+        imageUrl: crewImage('raff.png'),
         links: ["https://linktr.ee/raff.paints"],
         isLead: true
     },
@@ -85,14 +85,14 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Bruno",
         role: ["2D Artist"],
         bio: "A Toronto-based illustrator and graphic designer with a love for all things pop-culture from today back to the mid nineties. Growing up with a love of obscure JRPGs, anime, and lore-heavy world building, Bruno is always striving to create art that feels like a snapshot into another realm -- hopefully one you'd like to see more of. A true believer in video games as a powerful form of art, Bruno hopes to be part of the creation of something that’s as special as the works that made him who he is today.",
-        imageUrl: "https://example.com/bruno.jpg",
+        imageUrl: "https://example.com/bruno.png",
         links: ["https://pantscat.myportfolio.com/", "https://www.instagram.com/pantscatdoesart/"]
     },
     {
         name: "Ben",
         role: ["Sound Designer"],
         bio: "Ben Kemppainen is a double bassist currently studying at the University of Toronto, as well as an electric guitarist and bassist, composer, sound designer, and audio engineer. After an initial lack of interest in music as a youth, the soundtracks of video games and movies caught his attention, and a newfound fascination with music spiralled from there. Ben loves to spend his time letting curiosity lead him to learn new skills and knowledge, both inside and outside the world of music and sound. His musical inspirations range far and wide, but some favourite artists include Plini, David Maxim Micic, Sungazer, and Nobuo Uematsu.",
-        imageUrl: crewImage('ben.jpg'),
+        imageUrl: crewImage('ben.png'),
         links: ["https://www.instagram.com/benjaminkemppainen"]
     },
     {
