@@ -147,10 +147,10 @@ $gap: 2rem;
     }
 
     .avatar {
-        border: 1px solid var(--yellow-25);
+        // border: 1px solid var(--yellow-25);
         width: 100%;
         aspect-ratio: 1 / 1;
-        object-fit: cover;
+        // object-fit: cover;
         // Centre + recolour the alt text shown when the image fails to load.
         display: flex;
         align-items: center;

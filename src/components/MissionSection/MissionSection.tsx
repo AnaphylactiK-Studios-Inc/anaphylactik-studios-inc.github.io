@@ -25,9 +25,6 @@ const MissionSection: FC = () => {
               </div>
             ))}
           </dl>
-          <p className={styles.note}>
-            A short note on who we are, what we make, and why.
-          </p>
         </aside>
 
         {/* Right main area: statement + body columns */}

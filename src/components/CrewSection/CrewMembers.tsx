@@ -64,28 +64,28 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Daniel",
         role: ["3D Artist"],
         bio: "Specializing in character design, Daniel's interest stems from drawing characters from games he has had attachments towards which further developed into original designs. Though Daniel rarely plays video games, he often watches many Youtubers who do. It was the feeling of community that drove Daniel to share his art and fuel a desire to create his own game. The games that influenced his creativity include Minecraft, Five Nights at Freddy’s, and a few Lego games (Star Wars, Batman, and Marvel).",
-        imageUrl: crewImage('daniel.jpg'),
+        imageUrl: crewImage('daniel.png'),
         links: ["https://linktr.ee/Dan1Jam"]
     },
     {
         name: "Avery",
         role: ["2D Artist"],
         bio: "Bio coming soon!",
-        imageUrl: "https://example.com/avery.jpg",
+        imageUrl: crewImage('avery.png'),
         links: []
     },
     {
         name: "Gigi",
         role: ["3D Artist", "Animator"],
         bio: "Pik Chi (Gigi) Chan is a Hong Kong 3D animator and 2D artist, whose work thrives on playful, heartfelt and character-driven storytelling. Inspired by games and animations, she weaves this whimsical and expressive energy into animations and illustrations, bringing life to characters, from original characters to existing characters. Gigi’s goal is to create works that offer comfort, relate and connect with viewers on a personal level via both mediums. The games and animations fueling her passion include Ace Attorney, Five Nights at Freddy’s, Sky: Children of the Light, Undertale, Barbie, Cinderella, and Sherlock Holmes and the Great Escape.",
-        imageUrl: "https://example.com/gigi.jpg",
+        imageUrl: crewImage('gigi.png'),
         links: ["https://www.linkedin.com/in/pik-chi-gigi-chan/", "https://www.instagram.com/snoww_piu/"]
     },
     {
         name: "Bruno",
         role: ["2D Artist"],
         bio: "A Toronto-based illustrator and graphic designer with a love for all things pop-culture from today back to the mid nineties. Growing up with a love of obscure JRPGs, anime, and lore-heavy world building, Bruno is always striving to create art that feels like a snapshot into another realm -- hopefully one you'd like to see more of. A true believer in video games as a powerful form of art, Bruno hopes to be part of the creation of something that’s as special as the works that made him who he is today.",
-        imageUrl: "https://example.com/bruno.png",
+        imageUrl: crewImage('bruno.png'),
         links: ["https://pantscat.myportfolio.com/", "https://www.instagram.com/pantscatdoesart/"]
     },
     {
@@ -99,7 +99,7 @@ export const CrewMembers: CrewMemberInterface[] = [
         name: "Eric",
         role: ["Sound Designer"],
         bio: "Eric Liang is a jazz pianist and composer based in Toronto, and is an active performer in the city’s music scene. Graduating from the University of Toronto in 2026 (B. Mus), he has studied with Glenn Zaleski, David Story, Chris Donnelly, and Ethan Ardelli. Regarding music for video games and film, Eric is interested in the ways that music and sound shape spaces and experiences. His favourite artists span many genres and always change with the seasons; they currently include Louis Cole, glaive, and Wynton Kelly.",
-        imageUrl: "https://example.com/eric.jpg",
+        imageUrl: crewImage('eric.png'),
         links: []
     },
 ];
